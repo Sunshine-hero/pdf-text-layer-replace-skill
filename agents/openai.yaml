@@ -1,0 +1,4 @@
+version: 1
+display_name: PDF 文本层替换
+short_description: 修改有文本层的 PDF 字段，支持按 Excel 批量填充
+default_prompt: 识别这个 PDF 是否有文本层，并按固定坐标或 Excel 行批量替换字段
