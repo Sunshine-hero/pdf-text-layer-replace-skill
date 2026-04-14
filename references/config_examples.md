@@ -27,7 +27,9 @@
 
 ## `fill_pdf_from_excel.py`
 
-Excel 第一行建议使用这些列名：
+`fill_pdf_from_excel.py` 不再内置默认字段映射，必须显式传入 `--mapping mapping.json`。
+
+Excel 第一行列名由你的 `column_map` 决定，例如：
 
 - `编号`
 - `班级`
@@ -35,4 +37,24 @@ Excel 第一行建议使用这些列名：
 - `性别`
 - `年龄`
 
-一行对应 PDF 一页。
+示例：
+
+```json
+{
+  "column_map": {
+    "编号": ["sample_id", "medical_id"],
+    "班级": ["class_name"],
+    "姓名": ["name"],
+    "性别": ["gender"],
+    "年龄": ["age"]
+  },
+  "field_specs": {
+    "name": { "rect": [64, 56, 152, 70], "font_size": 10.5 },
+    "sample_id": { "rect": [445, 56, 530, 70], "font_size": 10.5 },
+    "gender": { "rect": [64, 74, 95, 87], "font_size": 10.5 },
+    "class_name": { "rect": [258, 74, 360, 87], "font_size": 10.5 },
+    "age": { "rect": [64, 90, 100, 103], "font_size": 10.5 },
+    "medical_id": { "rect": [258, 90, 345, 103], "font_size": 10.5 }
+  }
+}
+```
